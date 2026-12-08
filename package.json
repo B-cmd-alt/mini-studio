@@ -2,6 +2,7 @@
   "name": "mini-studio",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A small chat-driven video studio: agent harness, model vendors, credits, MCP server, CLI, skills, evals.",
   "type": "module",
   "engines": {
