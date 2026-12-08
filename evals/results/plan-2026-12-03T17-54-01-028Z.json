@@ -1,0 +1,252 @@
+{
+  "level": "plan",
+  "at": "2026-12-03T17:54:01.028Z",
+  "commit": "4700fbd",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "vimax-cat-dog",
+      "about": "The example in the ViMax README (github.com/HKUDS/ViMax), so the output can be set beside an open-source system on the same input",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "11 shots, wanted 1 to 12"
+        },
+        {
+          "name": "location_count_in_range",
+          "pass": true,
+          "detail": "1 locations used, at most 3 wanted"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "event_chain_logic": 0.75,
+          "character_motivation": 0.75,
+          "pacing_structure": 0.75,
+          "internal_consistency": 0.75,
+          "premise_originality": 0.5,
+          "visual_creativity": 0.75,
+          "one_action_per_shot": 0.5,
+          "requirements_followed": 0.75
+        },
+        "subMetrics": {
+          "script_reasonableness": 0.75,
+          "narrative_richness": 0.625,
+          "plan_craft": 0.625
+        },
+        "dimensions": {
+          "Script & Narrative": 0.688,
+          "Plan": 0.625
+        },
+        "overall": 0.657
+      },
+      "reasons": {
+        "event_chain_logic": "The chain flows from play to arrival, wariness, hiding, ball offer, response and joining in, but the script's 'all three chasing the ball together' beat is missing as a shot and the jump from shot 10 to the sunset lying-down has no transition.",
+        "character_motivation": "Biscuit's puffed tail, Rufus's kind ball gesture and Pebble's hiding and smile all follow from what just happened, though Biscuit's sudden shift from puffed-up to joining in is not shown and has no visible trigger.",
+        "pacing_structure": "Setup, turn (ball rolled and batted back) and an ending with a longer final shot are all present, though the group play is rushed to a single shot and the shy-arrival section takes five shots.",
+        "internal_consistency": "Characters, location and props match the script and cast list, with one small mismatch: the script's all-three-chasing beat is not in the shots, and the pink-roses and scarf details are barely used.",
+        "premise_originality": "The shy newcomer being won over by a shared ball game is a warm but stock treatment, with the puffed tail and the ball bat as only mild specifics.",
+        "visual_creativity": "Most shots have concrete images, such as one ear and eye at the gate, ears over the pot's rim, a puffed tail and a ball trundling, though a few like the chase and the lying down are generic.",
+        "one_action_per_shot": "Most shots are single actions, but several pair two beats, such as Pebble peeking then edging in (2), Rufus tilting then stepping (5), and Pebble stepping through then sitting and glancing (3).",
+        "requirements_followed": "The story is child-friendly and fits one location in a watercolor style, but the brief's 'do not exceed 3 scenes' is met only by using a single scene across 11 shots, with a long 64-second runtime and no stated length target."
+      },
+      "costUsd": 0.0429017,
+      "ms": 30633
+    },
+    {
+      "id": "directorbench-rain",
+      "about": "The example instruction in the DirectorBench paper (arXiv 2605.30090)",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "12 shots, wanted 3 to 12"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "event_chain_logic": 0.75,
+          "character_motivation": 0.75,
+          "pacing_structure": 0.75,
+          "internal_consistency": 0.75,
+          "premise_originality": 0.5,
+          "visual_creativity": 0.75,
+          "one_action_per_shot": 0.25,
+          "requirements_followed": 0.75
+        },
+        "subMetrics": {
+          "script_reasonableness": 0.75,
+          "narrative_richness": 0.625,
+          "plan_craft": 0.5
+        },
+        "dimensions": {
+          "Script & Narrative": 0.688,
+          "Plan": 0.5
+        },
+        "overall": 0.594
+      },
+      "reasons": {
+        "event_chain_logic": "The chase flows clearly from notebook discovery to pursuit to reunion, but Theo is not shown turning onto the market street, and Mira carries the notebook while Theo's notebook appears to be left behind in shot 2 after he walks away in shot 1 — fine; the gap is that shot 6 jumps to the bridge with no travel link from the fountain, and shot 9 has Theo opening the notebook he just got back without a beat for it.",
+        "character_motivation": "Mira chases to return the notebook, Theo's shyness explains his reticence, and the sketching reveal fits the romance; Theo's walking away and leaving the notebook is simply incidental, and Mira's ability to track him is unexplained.",
+        "pacing_structure": "Setup (shots 1-3), chase turn (4-7), and resolution (8-12) are all present, but the chase gets five shots and the confession is spread across five shots on the same bridge, giving a slightly back-loaded, talky ending with no real obstacle in the final act.",
+        "internal_consistency": "Characters, locations and script beats match the shot list throughout, with only a small mismatch: the script has a rain-easing moment and Theo noticing Mira's drawings that are present, but the fountain in shot 5 is not listed in the Market Street location description.",
+        "premise_originality": "A lost notebook returned in the rain with mutual shy sketching is a familiar rom-com treatment, though the shared sketching detail in the bus-stop newspaper margins adds a modest specific twist.",
+        "visual_creativity": "Many shots have concrete images such as the tilting yellow umbrella, the cart blocking the view, slipping on wet steps, and Theo drawing Mira, but the three bridge dialogue shots are mostly two people talking in a static two-shot.",
+        "one_action_per_shot": "Several shots pack multiple actions: shot 4 has weaving and losing sight, shot 6 has racing, slipping and calling, shot 8 has holding out the notebook, laughing and explaining, and shot 9 has opening the notebook and admitting shyness, and shot 10 has revealing and Theo realizing.",
+        "requirements_followed": "The story is romantic, has a girl chasing a boy in the rain, a clear three-act structure, and a consistent watercolor style, though the style is not carried into the shot descriptions and the brief gave no length or shot limits to check."
+      },
+      "costUsd": 0.031088400000000002,
+      "ms": 30421
+    },
+    {
+      "id": "aesop-tortoise-hare",
+      "about": "Aesop's fable, in the shape of the StoryEngine benchmark (arXiv 2609.33627): 10 shots, 2 locations, 2 named characters",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "10 shots, wanted 10 to 10"
+        },
+        {
+          "name": "location_count_in_range",
+          "pass": true,
+          "detail": "2 locations used, at most 2 wanted"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "event_chain_logic": 0.75,
+          "character_motivation": 0.75,
+          "pacing_structure": 0.75,
+          "internal_consistency": 0.75,
+          "premise_originality": 0.5,
+          "visual_creativity": 0.75,
+          "one_action_per_shot": 0.5,
+          "requirements_followed": 1
+        },
+        "subMetrics": {
+          "script_reasonableness": 0.75,
+          "narrative_richness": 0.625,
+          "plan_craft": 0.75
+        },
+        "dimensions": {
+          "Script & Narrative": 0.688,
+          "Plan": 0.75
+        },
+        "overall": 0.719
+      },
+      "reasons": {
+        "event_chain_logic": "The story is followable from race start to finish, but the script's beat of Hare deciding to rest after looking back has no shot, so shot 5 jumps straight to Hare lying down, and shot 8 has Hare wake with no link to the finish he sees in shot 10.",
+        "character_motivation": "Hare's boast, overconfidence and nap are motivated, and Tortoise's steady plod is clear, though Hare's waving in shot 4 and his sudden waking in shot 8 are only loosely motivated.",
+        "pacing_structure": "Setup, a nap turn and a win with a bow are all present, but five of ten shots go to Hare's lead and nap, and the final resolution of Hare's reaction is squeezed into one shot.",
+        "internal_consistency": "Shots match the script's cast and two locations, but the script's bell, oak tree and stream placement are loosely handled, shot 6 'under the oak' is on the Forest Path with no oak established in the shot 4 run, and shot 9 omits the script's meadow-wide detail; shot 10 has Hare 'runs' vs 'skids', a minor mismatch.",
+        "premise_originality": "This is a faithful, stock retelling of the fable, with small touches like the elderly tortoise's bow and glance at the sleeping Hare adding only mild flavor.",
+        "visual_creativity": "Several shots give concrete images such as sunlight sliding over the forest floor, ears curled over the face, and Tortoise's bow at the ribbon, but others like the plod and zoom are generic.",
+        "one_action_per_shot": "Most shots are single actions, but shot 6 has plodding past, glancing and walking on, shot 4 has zooming and waving, and shot 9 has stepping out and crossing the ribbon.",
+        "requirements_followed": "There are exactly 10 shots, two locations and two characters, and the style is consistent, though the brief's audience and length weren't specified and the plan meets them fully."
+      },
+      "costUsd": 0.0153968,
+      "ms": 27787
+    }
+  ],
+  "summary": {
+    "checksPassed": 23,
+    "checksTotal": 23,
+    "judged": 0.657,
+    "costUsd": 0.0894,
+    "ms": 30633,
+    "failing": []
+  }
+}

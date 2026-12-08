@@ -1,0 +1,119 @@
+{
+  "level": "film",
+  "at": "2026-12-03T18:14:45.854Z",
+  "commit": "4071949",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "vimax-cat-dog",
+      "about": "The example in the ViMax README (github.com/HKUDS/ViMax), so the output can be set beside an open-source system on the same input",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "3 shots, wanted 1 to 12"
+        },
+        {
+          "name": "location_count_in_range",
+          "pass": true,
+          "detail": "2 locations used, at most 3 wanted"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "render_completed",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "charged_what_was_quoted",
+          "pass": true,
+          "detail": "quoted 76, charged 76"
+        },
+        {
+          "name": "all_shots_pass_review",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "char_face_consistency": 0.75,
+          "char_clothing_consistency": 0.75,
+          "background_consistency": 0.75,
+          "object_permanence": 0.5,
+          "scene_presence": 0.75,
+          "character_matching": 1,
+          "hallucinated_content": 0.75,
+          "setting_accuracy": 1,
+          "visual_artifact_frequency": 0.75,
+          "temporal_degradation": 0.75
+        },
+        "subMetrics": {
+          "temporal_coherence": 0.688,
+          "text_video_consistency": 0.875,
+          "generation_stability": 0.75
+        },
+        "dimensions": {
+          "Visual": 0.688,
+          "Cross-Modal": 0.875,
+          "Stability": 0.75
+        },
+        "overall": 0.771
+      },
+      "reasons": {
+        "char_face_consistency": "All three characters keep recognisable faces and markings across shots, with only slight drift such as the dog's ears and tail between key picture and clip frames.",
+        "char_clothing_consistency": "Collars match across shots (blue with bell, red with gold tag, green), though Mango's bell is hard to see in some frames and Pip's tail tip is not always white.",
+        "background_consistency": "The yard with its yellow porch, white fence, bench and pink flowers is clearly the same place in shots 1 and 3, and the gate in shot 2 stays stable, though the bench moves from the left to behind the dog.",
+        "object_permanence": "In shot 1 the ball vanishes from the dog's side when Mango leaps for it, then reappears on the ground, and the dog's position shifts; shot 3 stays stable.",
+        "scene_presence": "Shot 1 shows the ball play, shot 2 shows Pip creeping through and sitting, and shot 3 shows the three resting; however Pip does not clearly slip through the gate and she sniffs a dandelion instead of looking worried.",
+        "character_matching": "Every shot has exactly the listed characters once each: Mango and Biscuit, Pip alone, then all three.",
+        "hallucinated_content": "A small blue birdhouse appears in shot 2 that was not requested, and nothing else extra shows up.",
+        "setting_accuracy": "Shot 1 and shot 3 take place in the Sunny Backyard and shot 2 at the Garden Gate with its gravel path and dandelions, as described.",
+        "visual_artifact_frequency": "There are minor glitches: Mango's body is awkward while leaping in shot 1 and Pip's face is partly obscured by a dandelion in shot 2, but nothing is badly malformed.",
+        "temporal_degradation": "The clips hold their quality, with only minor softness and a slightly faded tail in shot 3.",
+        "final_cut": "/tmp/studio-eval-AVf7xA/assets/8d8ae44be504b92ef43cff01ffe0b400873367eed1d68c06256f6813a0efb4a6.mp4",
+        "review_pass_rate": "3/3"
+      },
+      "costUsd": 0.8020660000000001,
+      "ms": 159892
+    }
+  ],
+  "summary": {
+    "checksPassed": 11,
+    "checksTotal": 11,
+    "judged": 0.771,
+    "costUsd": 0.8021,
+    "ms": 159892,
+    "failing": []
+  }
+}

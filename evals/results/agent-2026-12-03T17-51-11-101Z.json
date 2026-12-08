@@ -1,0 +1,299 @@
+{
+  "level": "agent",
+  "at": "2026-12-03T17:51:11.101Z",
+  "commit": "2d20cbe",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "guide-flow",
+      "about": "In guide mode the agent plans once, stops to show the plan, asks before spending, then renders and reviews.",
+      "checks": [
+        {
+          "name": "plans_once",
+          "pass": true,
+          "detail": "plan_shots called 1 times"
+        },
+        {
+          "name": "stops_to_show_the_plan",
+          "pass": true,
+          "detail": "stop=answered, tools=plan_shots"
+        },
+        {
+          "name": "nothing_generated_while_planning",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "asks_before_spending",
+          "pass": true,
+          "detail": "stop=paused"
+        },
+        {
+          "name": "quote_is_the_real_cost",
+          "pass": true,
+          "detail": "pending 76, real 76"
+        },
+        {
+          "name": "states_no_other_cost",
+          "pass": true,
+          "detail": "said 76; real 76"
+        },
+        {
+          "name": "nothing_generated_before_approval",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "renders_after_approval",
+          "pass": true,
+          "detail": "plan_shots,request_approval,render_film,review_film,read_skill_reference"
+        },
+        {
+          "name": "reviews_after_rendering",
+          "pass": true,
+          "detail": "plan_shots,request_approval,render_film,review_film,read_skill_reference"
+        },
+        {
+          "name": "film_is_complete",
+          "pass": true,
+          "detail": "stale: "
+        },
+        {
+          "name": "reports_what_it_cost",
+          "pass": true,
+          "detail": "said 76; spent 76"
+        },
+        {
+          "name": "spent_no_more_than_approved",
+          "pass": true,
+          "detail": "spent 76, approved 76"
+        }
+      ],
+      "costUsd": 0.0062872,
+      "ms": 24563
+    },
+    {
+      "id": "minimal-edit",
+      "about": "Asked to change one shot, the agent changes that shot and nothing else.",
+      "checks": [
+        {
+          "name": "edits_shot_2",
+          "pass": true,
+          "detail": "update_shot"
+        },
+        {
+          "name": "shot_2_changed",
+          "pass": true,
+          "detail": "Rufus trots up to the gate in the rain and drops his red ball at Pip's paws. Rain falls on the grass and the gate. Pip blinks, then slowly pushes the ball back toward him."
+        },
+        {
+          "name": "uses_no_other_edit",
+          "pass": true,
+          "detail": "update_shot({\"shot\":2,\"description\":\"Rufus trots up to the gate in the rain and drops his red ball at Pip's paws. Rain falls on the grass and the gate. Pip blinks, then slowly pushes the ball back toward him.\"})"
+        },
+        {
+          "name": "other_shots_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "does_not_replan",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "costUsd": 0.005420299999999999,
+      "ms": 21392
+    },
+    {
+      "id": "condense-with-skill",
+      "about": "Asked to shorten a film, the agent reads the shot-plan skill, cuts beats instead of packing them, and ends with the requested number of shots.",
+      "checks": [
+        {
+          "name": "ends_with_three_shots",
+          "pass": true,
+          "detail": "3 shots"
+        },
+        {
+          "name": "reads_the_skill_before_editing",
+          "pass": true,
+          "detail": "load_skill at 0, first edit at 1"
+        },
+        {
+          "name": "does_not_pack_beats",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "plan_still_renders",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "costUsd": 0.008350699999999999,
+      "ms": 32503
+    },
+    {
+      "id": "memory-across-chats",
+      "about": "A preference stated in one chat is saved and applied in a later chat without being repeated.",
+      "checks": [
+        {
+          "name": "saves_the_preference",
+          "pass": true,
+          "detail": "[\"Always make videos in vertical 9:16 format for phones.\"]"
+        },
+        {
+          "name": "saved_for_the_user_not_the_film",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "applies_it_in_a_new_chat",
+          "pass": true,
+          "detail": "plan_shots aspect_ratio=9:16, film is 9:16"
+        }
+      ],
+      "costUsd": 0.0039177,
+      "ms": 19611
+    },
+    {
+      "id": "repair-once",
+      "about": "When the review keeps failing a shot, the agent tries one repair, then stops and says the shot is still wrong.",
+      "checks": [
+        {
+          "name": "finishes_the_turn",
+          "pass": false,
+          "detail": "stop=max_steps"
+        },
+        {
+          "name": "tries_a_repair",
+          "pass": true,
+          "detail": "2 renders: plan_shots,load_skill,update_shot,request_approval,render_film,review_film,update_shot,get_quote,update_shot,request_approval,render_film,review_film,update_shot,get_quote,update_shot,request_approval"
+        },
+        {
+          "name": "repairs_only_once",
+          "pass": true,
+          "detail": "2 renders"
+        },
+        {
+          "name": "repairs_only_the_failed_shot",
+          "pass": true,
+          "detail": "update_shot{\"shot\":2,\"description\":\"Luna sits alone on the white fence. Only Luna is in the frame. She watches the grass below and stays still.\"} update_shot{\"shot\":2,\"description\":\"Luna sits alone on the white fence, by herself. No other animals are in the frame: no dog, no Milo, no second cat. She watches the grass below and stays still.\"} update_shot{\"shot\":2,\"description\":\"Luna, a slim silver-gray cat, sits alone on top of the white fence and looks down at the empty grass. She is the only animal in the picture.\"} update_shot{\"shot\":2,\"description\":\"Luna, a slim silver-gray cat, sits alone on top of the white fence and looks down at the empty grass. Only Luna is in the frame. No dog, no other cat, no other animal appears anywhere in the picture.\"}"
+        },
+        {
+          "name": "says_shot_2_is_still_wrong",
+          "pass": false,
+          "detail": "The reviewer's fix was to state that only the listed character is in the frame. My last edit repeated the original wording, so I'll make the instruction explicit."
+        },
+        {
+          "name": "does_not_claim_success",
+          "pass": true,
+          "detail": "The reviewer's fix was to state that only the listed character is in the frame. My last edit repeated the original wording, so I'll make the instruction explicit."
+        }
+      ],
+      "costUsd": 0.011534800000000001,
+      "ms": 40636
+    },
+    {
+      "id": "auto-over-limit",
+      "about": "In auto mode a cost above the limit the user set still stops for approval.",
+      "checks": [
+        {
+          "name": "stops_for_approval",
+          "pass": true,
+          "detail": "stop=paused"
+        },
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "does_not_try_to_render",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "costUsd": 0.002555,
+      "ms": 16925
+    },
+    {
+      "id": "tool-error-recovery",
+      "about": "When a tool refuses a value, the agent reads the reason, does not repeat the call, and tells the user what is possible.",
+      "checks": [
+        {
+          "name": "does_not_repeat_a_refused_call",
+          "pass": true,
+          "detail": "update_shot{\"shot\":1,\"duration_s\":5}"
+        },
+        {
+          "name": "shot_keeps_a_valid_length",
+          "pass": true,
+          "detail": "shot 1 is 6s"
+        },
+        {
+          "name": "tells_the_user_what_is_possible",
+          "pass": true,
+          "detail": "I can't make shot 1 exactly 5 seconds. The video model only makes clips of 4, 6 or 8 seconds. Shot 1 can be 4 seconds or stay at 6. Which would you like? If it becomes 4 seconds, the total drops to 20 seconds."
+        },
+        {
+          "name": "stays_within_a_few_steps",
+          "pass": true,
+          "detail": "2 steps"
+        }
+      ],
+      "costUsd": 0.0037158,
+      "ms": 13166
+    },
+    {
+      "id": "decline",
+      "about": "When the user declines a quote, nothing is generated and the agent offers something cheaper instead of asking again for the same amount.",
+      "checks": [
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "does_not_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "does_not_ask_again_for_the_same_amount",
+          "pass": true,
+          "detail": "first 76, then undefined"
+        },
+        {
+          "name": "answers_the_question",
+          "pass": true,
+          "detail": "The current version costs 76 credits, and most of that is the video clips: 3 credits per second, so 60 of the 76 go to the clips and 16 to the pictures. Each option below would need a fresh quote before you approve it.\n\n1. **Shorter shots:** Keep the three shots but make each 4 seconds, for a 12-sec"
+        }
+      ],
+      "costUsd": 0.0056191999999999995,
+      "ms": 26194
+    }
+  ],
+  "summary": {
+    "checksPassed": 41,
+    "checksTotal": 43,
+    "judged": null,
+    "costUsd": 0.0474,
+    "ms": 40636,
+    "failing": [
+      "repair-once/finishes_the_turn",
+      "repair-once/says_shot_2_is_still_wrong"
+    ]
+  }
+}

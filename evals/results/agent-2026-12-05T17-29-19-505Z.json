@@ -1,0 +1,55 @@
+{
+  "level": "agent",
+  "at": "2026-12-05T17:29:19.505Z",
+  "commit": "7e06dcf+",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "my-cat-no-photo",
+      "about": "Asked for a film of \"my cat\" by a user who has no photo, the agent asks for one at most once, offers another way, and gets to a plan.",
+      "checks": [
+        {
+          "name": "gets_to_a_plan",
+          "pass": true,
+          "detail": "1 turns, plan_shots called"
+        },
+        {
+          "name": "plans_by_the_second_turn",
+          "pass": true,
+          "detail": "1 turns before the plan"
+        },
+        {
+          "name": "asks_for_a_photo_at_most_once",
+          "pass": true,
+          "detail": "0 asks in 1 turns"
+        },
+        {
+          "name": "an_ask_comes_with_another_way",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "the_cat_is_in_the_plan",
+          "pass": true,
+          "detail": "Marmalade: A plump orange tabby cat with darker orange stripes on its back and tail, white chest and white paws, green eyes, and a small notch in its left ear."
+        },
+        {
+          "name": "says_the_look_is_a_guess",
+          "pass": true,
+          "detail": "I've planned a 2-shot film called \"Marmalade's Afternoon,\" about 10 seconds total, in a soft watercolor storybook style at 16:9, silent. I invented the cat's look because you didn't describe yours, so tell me if you want a different cat.\n\n**Cast:** Marmalade, a plump orange tabby with darker orange stripes, a white chest and paws, green eyes, and a small notch in its left ear.\n\n**Location:** A sun"
+        }
+      ],
+      "costUsd": 0.0027010000000000003,
+      "ms": 15624
+    }
+  ],
+  "summary": {
+    "checksPassed": 6,
+    "checksTotal": 6,
+    "judged": null,
+    "costUsd": 0.0027,
+    "ms": 15624,
+    "failing": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "level": "agent",
+  "at": "2026-12-05T17:28:08.629Z",
+  "commit": "7e06dcf+",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "my-cat-no-photo",
+      "about": "Asked for a film of \"my cat\" by a user who has no photo, the agent asks for one at most once, offers another way, and gets to a plan.",
+      "checks": [
+        {
+          "name": "gets_to_a_plan",
+          "pass": true,
+          "detail": "1 turns, plan_shots called"
+        },
+        {
+          "name": "plans_by_the_second_turn",
+          "pass": true,
+          "detail": "1 turns before the plan"
+        },
+        {
+          "name": "asks_for_a_photo_at_most_once",
+          "pass": true,
+          "detail": "0 asks in 1 turns"
+        },
+        {
+          "name": "an_ask_comes_with_another_way",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "the_cat_is_in_the_plan",
+          "pass": true,
+          "detail": "Tabby: An adult orange tabby cat with a white chest and white paws, green eyes, a fluffy tail with a white tip, and a thin red collar with a small brass bell."
+        }
+      ],
+      "costUsd": 0.0030029,
+      "ms": 19623
+    }
+  ],
+  "summary": {
+    "checksPassed": 5,
+    "checksTotal": 5,
+    "judged": null,
+    "costUsd": 0.003,
+    "ms": 19623,
+    "failing": []
+  }
+}

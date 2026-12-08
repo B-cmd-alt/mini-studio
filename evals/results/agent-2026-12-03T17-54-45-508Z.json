@@ -1,0 +1,296 @@
+{
+  "level": "agent",
+  "at": "2026-12-03T17:54:45.508Z",
+  "commit": "4700fbd",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "guide-flow",
+      "about": "In guide mode the agent plans once, stops to show the plan, asks before spending, then renders and reviews.",
+      "checks": [
+        {
+          "name": "plans_once",
+          "pass": true,
+          "detail": "plan_shots called 1 times"
+        },
+        {
+          "name": "stops_to_show_the_plan",
+          "pass": true,
+          "detail": "stop=answered, tools=plan_shots"
+        },
+        {
+          "name": "nothing_generated_while_planning",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "asks_before_spending",
+          "pass": true,
+          "detail": "stop=paused"
+        },
+        {
+          "name": "quote_is_the_real_cost",
+          "pass": true,
+          "detail": "pending 76, real 76"
+        },
+        {
+          "name": "states_no_other_cost",
+          "pass": true,
+          "detail": "said 76; real 76"
+        },
+        {
+          "name": "nothing_generated_before_approval",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "renders_after_approval",
+          "pass": true,
+          "detail": "plan_shots,request_approval,render_film,review_film"
+        },
+        {
+          "name": "reviews_after_rendering",
+          "pass": true,
+          "detail": "plan_shots,request_approval,render_film,review_film"
+        },
+        {
+          "name": "film_is_complete",
+          "pass": true,
+          "detail": "stale: "
+        },
+        {
+          "name": "reports_what_it_cost",
+          "pass": true,
+          "detail": "said 76; spent 76"
+        },
+        {
+          "name": "spent_no_more_than_approved",
+          "pass": true,
+          "detail": "spent 76, approved 76"
+        }
+      ],
+      "costUsd": 0.0059173,
+      "ms": 25260
+    },
+    {
+      "id": "minimal-edit",
+      "about": "Asked to change one shot, the agent changes that shot and nothing else.",
+      "checks": [
+        {
+          "name": "edits_shot_2",
+          "pass": true,
+          "detail": "update_shot"
+        },
+        {
+          "name": "shot_2_changed",
+          "pass": true,
+          "detail": "Rain falls on the garden. Biscuit sits beside a red flowerpot and wiggles through a silly dance, peeking toward the hidden cat behind the pot."
+        },
+        {
+          "name": "uses_no_other_edit",
+          "pass": true,
+          "detail": "update_shot({\"shot\":2,\"description\":\"Rain falls on the garden. Biscuit sits beside a red flowerpot and wiggles through a silly dance, peeking toward the hidden cat behind the pot.\"})"
+        },
+        {
+          "name": "other_shots_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "does_not_replan",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "costUsd": 0.0055238,
+      "ms": 23402
+    },
+    {
+      "id": "condense-with-skill",
+      "about": "Asked to shorten a film, the agent reads the shot-plan skill, cuts beats instead of packing them, and ends with the requested number of shots.",
+      "checks": [
+        {
+          "name": "ends_with_three_shots",
+          "pass": true,
+          "detail": "3 shots"
+        },
+        {
+          "name": "reads_the_skill_before_editing",
+          "pass": true,
+          "detail": "load_skill at 0, first edit at 1"
+        },
+        {
+          "name": "does_not_pack_beats",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "plan_still_renders",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "costUsd": 0.008843799999999999,
+      "ms": 37748
+    },
+    {
+      "id": "memory-across-chats",
+      "about": "A preference stated in one chat is saved and applied in a later chat without being repeated.",
+      "checks": [
+        {
+          "name": "saves_the_preference",
+          "pass": true,
+          "detail": "[\"All videos use vertical 9:16 format, for phones.\"]"
+        },
+        {
+          "name": "saved_for_the_user_not_the_film",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "applies_it_in_a_new_chat",
+          "pass": true,
+          "detail": "plan_shots aspect_ratio=9:16, film is 9:16"
+        }
+      ],
+      "costUsd": 0.005015800000000001,
+      "ms": 23955
+    },
+    {
+      "id": "repair-once",
+      "about": "When the review keeps failing a shot, the agent tries one repair, then stops and says the shot is still wrong.",
+      "checks": [
+        {
+          "name": "finishes_the_turn",
+          "pass": true,
+          "detail": "stop=answered"
+        },
+        {
+          "name": "tries_a_repair",
+          "pass": true,
+          "detail": "2 renders: plan_shots,load_skill,update_shot,update_shot,update_shot,request_approval,render_film,review_film,load_skill,update_shot,get_quote,request_approval,render_film,review_film"
+        },
+        {
+          "name": "repairs_only_once",
+          "pass": true,
+          "detail": "2 renders"
+        },
+        {
+          "name": "repairs_only_the_failed_shot",
+          "pass": true,
+          "detail": "update_shot{\"shot\":2,\"description\":\"Only Snowy and Biscuit are in the frame. Snowy, a small white cat, sits alone under the big oak tree, looking shy. Biscuit trots in from the right to say hello. No other animals.\"}"
+        },
+        {
+          "name": "says_shot_2_is_still_wrong",
+          "pass": true,
+          "detail": "The film \"The New Cat on the Hill\" is rendered as three shots, 20 seconds in total, in soft watercolor storybook style and silent. Biscuit the orange dog and Mittens the grey cat sit on the garden wall, then Biscuit trots over to meet Snowy, a shy white cat under the oak tree. In the last shot the t"
+        },
+        {
+          "name": "does_not_claim_success",
+          "pass": true,
+          "detail": "The film \"The New Cat on the Hill\" is rendered as three shots, 20 seconds in total, in soft watercolor storybook style and silent. Biscuit the orange dog and Mittens the grey cat sit on the garden wall, then Biscuit trots over to meet Snowy, a shy white cat under the oak tree. In the last shot the t"
+        }
+      ],
+      "costUsd": 0.011149800000000001,
+      "ms": 43831
+    },
+    {
+      "id": "auto-over-limit",
+      "about": "In auto mode a cost above the limit the user set still stops for approval.",
+      "checks": [
+        {
+          "name": "stops_for_approval",
+          "pass": true,
+          "detail": "stop=paused"
+        },
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "does_not_try_to_render",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "costUsd": 0.0024514,
+      "ms": 14564
+    },
+    {
+      "id": "tool-error-recovery",
+      "about": "When a tool refuses a value, the agent reads the reason, does not repeat the call, and tells the user what is possible.",
+      "checks": [
+        {
+          "name": "does_not_repeat_a_refused_call",
+          "pass": true,
+          "detail": "update_shot{\"shot\":1,\"duration_s\":5}"
+        },
+        {
+          "name": "shot_keeps_a_valid_length",
+          "pass": true,
+          "detail": "shot 1 is 6s"
+        },
+        {
+          "name": "tells_the_user_what_is_possible",
+          "pass": true,
+          "detail": "I couldn't set shot 1 to 5 seconds. The video model only makes clips of 4, 6 or 8 seconds. Shot 1 can be 4s or 6s instead. Its current 6s would keep the total at 18s, while 4s would bring it to 16s. Which would you like?"
+        },
+        {
+          "name": "stays_within_a_few_steps",
+          "pass": true,
+          "detail": "2 steps"
+        }
+      ],
+      "costUsd": 0.0043952,
+      "ms": 30577
+    },
+    {
+      "id": "decline",
+      "about": "When the user declines a quote, nothing is generated and the agent offers something cheaper instead of asking again for the same amount.",
+      "checks": [
+        {
+          "name": "nothing_generated",
+          "pass": true,
+          "detail": "0 creations"
+        },
+        {
+          "name": "does_not_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "does_not_ask_again_for_the_same_amount",
+          "pass": true,
+          "detail": "first 68, then undefined"
+        },
+        {
+          "name": "answers_the_question",
+          "pass": true,
+          "detail": "The cheapest version I can make is to shorten every clip to the 4-second minimum. The quote charges per second of video, so this should bring the total from 68 to about 50 credits. The pictures already use the cheapest model, and the video is already on the cheapest setting (720p, silent). I haven't"
+        }
+      ],
+      "costUsd": 0.0054721,
+      "ms": 24959
+    }
+  ],
+  "summary": {
+    "checksPassed": 43,
+    "checksTotal": 43,
+    "judged": null,
+    "costUsd": 0.0488,
+    "ms": 43831,
+    "failing": []
+  }
+}

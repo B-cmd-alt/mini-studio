@@ -1,0 +1,27 @@
+{
+  "name": "mini-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small chat-driven video studio: agent harness, model vendors, credits, MCP server, CLI, skills, evals.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "studio": "src/cli/main.ts"
+  },
+  "scripts": {
+    "studio": "node --disable-warning=ExperimentalWarning src/cli/main.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^5.9.0"
+  }
+}

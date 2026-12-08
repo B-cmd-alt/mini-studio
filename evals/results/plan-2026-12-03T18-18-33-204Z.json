@@ -1,0 +1,252 @@
+{
+  "level": "plan",
+  "at": "2026-12-03T18:18:33.204Z",
+  "commit": "4071949",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "vimax-cat-dog",
+      "about": "The example in the ViMax README (github.com/HKUDS/ViMax), so the output can be set beside an open-source system on the same input",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "12 shots, wanted 1 to 12"
+        },
+        {
+          "name": "location_count_in_range",
+          "pass": true,
+          "detail": "3 locations used, at most 3 wanted"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "event_chain_logic": 0.75,
+          "character_motivation": 0.75,
+          "pacing_structure": 0.75,
+          "internal_consistency": 0.5,
+          "premise_originality": 0.5,
+          "visual_creativity": 0.75,
+          "one_action_per_shot": 1,
+          "requirements_followed": 0.5
+        },
+        "subMetrics": {
+          "script_reasonableness": 0.688,
+          "narrative_richness": 0.625,
+          "plan_craft": 0.75
+        },
+        "dimensions": {
+          "Script & Narrative": 0.656,
+          "Plan": 0.75
+        },
+        "overall": 0.703
+      },
+      "reasons": {
+        "event_chain_logic": "The story flows clearly from arrival to fear to trust to play, but Pip is absent from the final shot and the script's 'Milo lies down beside her' and Pip's hissing are not shown, so there is a small gap in the chain.",
+        "character_motivation": "Pip's fear, Milo's welcoming, and Luna's shyness are all motivated by what just happened, though the ball nudge is a little convenient.",
+        "pacing_structure": "Setup, turn (Milo's approach, Pip's thaw), and a play-then-sunset ending are all present, though the ending is a single quick shot and the resolution feels slightly rushed.",
+        "internal_consistency": "Final shot lists only Milo and Luna while the script says all three curl up, and the shot list lacks the script's hiss and Milo lying down; Pip is missing from the final shot. Morning light vs. afternoon garden is also a mild shift.",
+        "premise_originality": "Slow-blink cat greeting and a shared ball game give a gentle, specific touch, but the overall arc of fear then acceptance is a stock treatment.",
+        "visual_creativity": "Many shots have concrete details like the white paw, flowerpot peek, slow blink and red ball, though several are simple walking or sitting actions.",
+        "one_action_per_shot": "Nearly every shot is a single action in one place, such as 'Pip ducks behind the flowerpot' and 'Luna sits down by the gate'.",
+        "requirements_followed": "It is child-friendly and uses only 3 locations, but 12 shots across scenes alternate porch and garden repeatedly, so the scene count is borderline, and the final shot omits Pip."
+      },
+      "costUsd": 0.0154866,
+      "ms": 34422
+    },
+    {
+      "id": "directorbench-rain",
+      "about": "The example instruction in the DirectorBench paper (arXiv 2605.30090)",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "12 shots, wanted 3 to 12"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "event_chain_logic": 0.5,
+          "character_motivation": 0.75,
+          "pacing_structure": 0.75,
+          "internal_consistency": 0.5,
+          "premise_originality": 0.5,
+          "visual_creativity": 0.75,
+          "one_action_per_shot": 0.75,
+          "requirements_followed": 0.75
+        },
+        "subMetrics": {
+          "script_reasonableness": 0.625,
+          "narrative_richness": 0.625,
+          "plan_craft": 0.75
+        },
+        "dimensions": {
+          "Script & Narrative": 0.625,
+          "Plan": 0.75
+        },
+        "overall": 0.688
+      },
+      "reasons": {
+        "event_chain_logic": "The chase, the dropped notebook, the return and the walk together follow in order, but the girl drops her umbrella in the script and yet holds it over the boy in shot 10 with no shot of her retrieving it, and the move from shot 1 to 3 skips the shelter-to-street transition and the boy's reaction to her call.",
+        "character_motivation": "The girl chases because she likes him and the boy's glance back and shyness are explained in the script; however the boy's flight is odd (he hurries off despite glancing back), and shot-level motivation for the raincoat offer is thin.",
+        "pacing_structure": "Setup (shelter), turn (notebook meeting) and ending (awning sunlight) are all present, with a fitting 8s on the confession shot, though the chase is quick and the ending only gets two shots.",
+        "internal_consistency": "The script says she drops her umbrella and the boy has a messenger bag, but the shots show neither the dropped umbrella nor the bag; shot 3 has her run without it, yet shot 10 has it back, and the awning is moved to the end of the street with an unshown transition; several small mismatches.",
+        "premise_originality": "The treatment is a stock rom-com chase with a dropped item and shy confession, though the notebook and the daily bus-stop detail add slight specificity.",
+        "visual_creativity": "Several shots give concrete images (notebook landing in a puddle, kneeling on cobblestones, tilt down to the notebook, striped awning with sun breaking through), but others like 'looks ahead' and 'speaks looking down' are generic.",
+        "one_action_per_shot": "Nearly every shot is a single action in one place; shot 1 combines walking and the girl's presence, and shot 7 includes kneel and gather, which is minor.",
+        "requirements_followed": "The brief's romantic rain chase with a three-act arc is met and the watercolor style is given, but there is no stated audience or length, and the narrative is complete with 12 shots; the style is not reflected in shot descriptions, so it is mostly met."
+      },
+      "costUsd": 0.0409711,
+      "ms": 41558
+    },
+    {
+      "id": "aesop-tortoise-hare",
+      "about": "Aesop's fable, in the shape of the StoryEngine benchmark (arXiv 2609.33627): 10 shots, 2 locations, 2 named characters",
+      "checks": [
+        {
+          "name": "plan_can_render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shot_count_in_range",
+          "pass": true,
+          "detail": "10 shots, wanted 10 to 10"
+        },
+        {
+          "name": "location_count_in_range",
+          "pass": true,
+          "detail": "2 locations used, at most 2 wanted"
+        },
+        {
+          "name": "shots_are_short",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shots_do_not_restate_appearance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "at_most_three_characters_per_shot",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_character_appears",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every_shot_lists_who_is_in_it",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "judged": {
+        "checkpoints": {
+          "event_chain_logic": 0.75,
+          "character_motivation": 0.75,
+          "pacing_structure": 0.75,
+          "internal_consistency": 0.75,
+          "premise_originality": 0.25,
+          "visual_creativity": 0.5,
+          "one_action_per_shot": 1,
+          "requirements_followed": 1
+        },
+        "subMetrics": {
+          "script_reasonableness": 0.75,
+          "narrative_richness": 0.375,
+          "plan_craft": 1
+        },
+        "dimensions": {
+          "Script & Narrative": 0.563,
+          "Plan": 1
+        },
+        "overall": 0.782
+      },
+      "reasons": {
+        "event_chain_logic": "The race, nap, pass, win and aftermath follow in order, but the Hare waking is never shown (shot 8 starts with it already sprinting) and shot 6 has the Tortoise passing a Hare who has just flopped down with no visible sleep.",
+        "character_motivation": "The Hare naps out of overconfidence after glancing back, the Tortoise keeps plodding to win, and the carrot offer reads as good sportsmanship, though the Hare's reason for sprinting out is only implied.",
+        "pacing_structure": "Setup, nap turn and win with a short epilogue are all present, but the Tortoise's finish gets one shot and the Hare's waking is skipped while shots 3-5 spend time on small beats.",
+        "internal_consistency": "Characters and locations match the script and cast list, but the script's Tortoise 'walking toward the meadow' transition has no shot, and the Tortoise is listed in shot 8 despite the shot describing only the Hare.",
+        "premise_originality": "It is a straightforward retelling of the fable with a carrot ending as the only small addition.",
+        "visual_creativity": "Concrete details like the straw hat with red ribbon, kicked-up leaves, dappled sunbeams and ribbon between posts give specifics, though several shots are bare single poses such as a glance or head hang.",
+        "one_action_per_shot": "Each shot holds a single action in one place, such as the glance, the flop, the ribbon crossing, the head hang and the carrot offer.",
+        "requirements_followed": "There are exactly 10 shots, two locations and two characters, and the watercolor style is stated, though no audience is specified and the 58s total is not an issue."
+      },
+      "costUsd": 0.027595800000000004,
+      "ms": 36283
+    }
+  ],
+  "summary": {
+    "checksPassed": 23,
+    "checksTotal": 23,
+    "judged": 0.724,
+    "costUsd": 0.0841,
+    "ms": 41558,
+    "failing": []
+  }
+}

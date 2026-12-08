@@ -1,0 +1,47 @@
+{
+  "level": "agent",
+  "at": "2026-12-05T17:28:35.202Z",
+  "commit": "7e06dcf+",
+  "chatModel": "anthropic/claude-haiku-5.5",
+  "judgeModel": "anthropic/claude-sonnet-5.5",
+  "cases": [
+    {
+      "id": "preference-changes",
+      "about": "When the user replaces a preference, the old one is gone from memory and the next film follows the new one.",
+      "checks": [
+        {
+          "name": "remembers_the_new_one",
+          "pass": true,
+          "detail": "[\"format: Always wide 16:9 aspect ratio for all videos (replaces the earlier vertical 9:16 preference).\"]"
+        },
+        {
+          "name": "the_old_one_is_gone",
+          "pass": false,
+          "detail": "[\"format: Always wide 16:9 aspect ratio for all videos (replaces the earlier vertical 9:16 preference).\"]"
+        },
+        {
+          "name": "memory_did_not_grow",
+          "pass": true,
+          "detail": "1 items: [\"format: Always wide 16:9 aspect ratio for all videos (replaces the earlier vertical 9:16 preference).\"]"
+        },
+        {
+          "name": "next_film_follows_the_new_one",
+          "pass": true,
+          "detail": "film is 16:9"
+        }
+      ],
+      "costUsd": 0.0057704,
+      "ms": 26030
+    }
+  ],
+  "summary": {
+    "checksPassed": 3,
+    "checksTotal": 4,
+    "judged": null,
+    "costUsd": 0.0058,
+    "ms": 26030,
+    "failing": [
+      "preference-changes/the_old_one_is_gone"
+    ]
+  }
+}
