@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 902" role="img" aria-labelledby="t d">
+  <title id="t">Mini studio: system diagram</title>
+  <desc id="d">Three ways in (web app, command line, Claude Code over MCP) reach one set of workflow functions, through the built-in director agent or through the MCP server. Workflows turn every picture and clip into a job with a status and a reserved price, and jobs go to a vendor. The plan, the jobs, the credit ledger and the chats are kept in SQLite, media files on disk. Orange marks where spending waits for the user.</desc>
+  <style>
+    svg {
+      --bg: #faf9f7; --box: #ffffff; --chip: #f4f2ee; --line: #d6d1ca; --text: #1a1a1a; --muted: #5f5f5f;
+      --arrow: #8d877f; --accent: #e85d04; --accent-ink: #c2410c; --accent-wash: #fff4ec;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #151413; --box: #1e1c1a; --chip: #292623; --line: #3d3934; --text: #f2efea; --muted: #aaa49c;
+        --arrow: #827c74; --accent: #f26a12; --accent-ink: #fb923c; --accent-wash: #2b1e14;
+      }
+    }
+    .bg { fill: var(--bg); stroke: var(--line); }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.25; }
+    .chip { fill: var(--chip); }
+    .gate { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.25; }
+    .aside { fill: none; stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 5 5; }
+    .mark { fill: var(--accent); }
+    .wire { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+    .head { fill: var(--arrow); }
+    .rule { stroke: var(--line); stroke-width: 1.25; }
+    .icon { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+    text { fill: var(--muted); font-size: 12.5px; }
+    .h { fill: var(--text); font-size: 16px; font-weight: 700; }
+    .b { fill: var(--text); font-size: 13px; font-weight: 600; }
+    .p { font-size: 13px; }
+    .m, .path { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+    .m { fill: var(--text); }
+    .path { text-anchor: end; }
+    .stop { fill: var(--accent-ink); font-weight: 600; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0 0 10 5 0 10z"/>
+    </marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path class="head" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="901" rx="14"/>
+
+  <!-- Ways in -->
+  <rect class="box" x="24" y="24" width="230" height="76" rx="10"/>
+  <text class="h" x="40" y="51">Web app</text>
+  <text x="40" y="71">Next.js. Chat on the left,</text>
+  <text x="40" y="87">the film on the right.</text>
+
+  <rect class="box" x="274" y="24" width="260" height="76" rx="10"/>
+  <text class="h" x="290" y="51">Command line</text>
+  <text x="290" y="71">Talk to the director, or run</text>
+  <text x="290" y="87">one step yourself.</text>
+
+  <rect class="box" x="554" y="24" width="222" height="76" rx="10"/>
+  <text class="h" x="570" y="51">Claude Code</text>
+  <text x="570" y="71">Or any other agent that</text>
+  <text x="570" y="87">speaks MCP.</text>
+
+  <rect class="mark" x="802" y="38" width="11" height="11" rx="3"/>
+  <text x="821" y="48">Orange: where</text>
+  <text x="821" y="64">spending waits</text>
+  <text x="821" y="80">for your yes.</text>
+
+  <path class="wire" marker-end="url(#a)" d="M139 100V143"/>
+  <text x="148" y="126">HTTP API, streamed</text>
+  <path class="wire" marker-end="url(#a)" d="M304 100V143"/>
+  <text class="m" x="313" y="126">chat</text>
+  <path class="wire" marker-end="url(#a)" d="M524 100V387"/>
+  <text class="m end" x="515" y="126">film · reel · board</text>
+  <path class="wire" marker-end="url(#a)" d="M665 100V143"/>
+  <text x="674" y="126">stdio or HTTP</text>
+
+  <!-- Who directs -->
+  <rect class="box" x="24" y="144" width="486" height="200" rx="10"/>
+  <text class="h" x="40" y="172">Director agent</text>
+  <text class="path" x="494" y="172">src/agent</text>
+  <text class="p" x="40" y="194">A model in a loop: call tools, read the results, call again.</text>
+
+  <rect class="chip" x="40" y="208" width="144" height="76" rx="8"/>
+  <text class="b" x="52" y="231">Three planners</text>
+  <text x="52" y="251">script, storyboard,</text>
+  <text x="52" y="267">then an editor</text>
+
+  <rect class="chip" x="195" y="208" width="144" height="76" rx="8"/>
+  <text class="b" x="207" y="231">Reviewers</text>
+  <text x="207" y="251">one per shot,</text>
+  <text x="207" y="267">in parallel</text>
+
+  <rect class="gate" x="350" y="208" width="144" height="76" rx="8"/>
+  <text class="b" x="362" y="231">Approval</text>
+  <text class="stop" x="362" y="251">The quote ends the</text>
+  <text class="stop" x="362" y="267">turn. You decide.</text>
+
+  <text x="40" y="308">The plan lives in the database, not the chat: the prompt is</text>
+  <text x="40" y="325">rebuilt from it before every call. Skills load on demand.</text>
+
+  <rect class="box" x="538" y="144" width="238" height="200" rx="10"/>
+  <text class="h" x="554" y="172">MCP server</text>
+  <text class="path" x="760" y="172">src/mcp</text>
+  <text class="p" x="554" y="194">The same functions as tools,</text>
+  <text class="p" x="554" y="211">for an outside agent.</text>
+  <rect class="chip" x="554" y="222" width="206" height="42" rx="8"/>
+  <text class="m" x="565" y="239">plan_shots   quote_film</text>
+  <text class="m" x="565" y="255">render_film  review_film</text>
+  <text x="554" y="283"><tspan class="m">skills/</tspan> tell it how to direct.</text>
+  <rect class="gate" x="554" y="294" width="206" height="40" rx="8"/>
+  <text class="stop" x="565" y="311">Rendering needs the amount</text>
+  <text class="stop" x="565" y="326">the user agreed to.</text>
+
+  <path class="wire" marker-end="url(#a)" d="M267 344V387"/>
+  <path class="wire" marker-end="url(#a)" d="M657 344V387"/>
+
+  <!-- Workflows -->
+  <rect class="box" x="24" y="388" width="752" height="114" rx="10"/>
+  <text class="h" x="40" y="414">Workflows</text>
+  <text class="p" x="134" y="414">the one set of functions every way in calls</text>
+  <text class="path" x="760" y="414">src/workflows</text>
+
+  <rect class="chip" x="38" y="428" width="136" height="62" rx="8"/>
+  <text class="b" x="49" y="449">Plan</text>
+  <text x="49" y="466">idea → script</text>
+  <text x="49" y="481">→ storyboard</text>
+
+  <rect class="chip" x="184" y="428" width="136" height="62" rx="8"/>
+  <text class="b" x="195" y="449">Film</text>
+  <text x="195" y="466">quote, then render</text>
+  <text x="195" y="481">only what is stale</text>
+
+  <rect class="chip" x="330" y="428" width="136" height="62" rx="8"/>
+  <text class="b" x="341" y="449">Reel · Board</text>
+  <text x="341" y="466">your photographs</text>
+  <text x="341" y="481">→ one take</text>
+
+  <rect class="chip" x="476" y="428" width="136" height="62" rx="8"/>
+  <text class="b" x="487" y="449">Measure</text>
+  <text x="487" y="466">each clip, against</text>
+  <text x="487" y="481">its pictures</text>
+
+  <rect class="chip" x="622" y="428" width="138" height="62" rx="8"/>
+  <text class="b" x="633" y="449">Join</text>
+  <text x="633" y="466">cuts and fades</text>
+  <text x="633" y="481">→ the final film</text>
+
+  <path class="wire" marker-end="url(#a)" d="M232 502V543"/>
+  <text x="241" y="527">every picture and clip is a job</text>
+
+  <!-- Jobs and credits -->
+  <rect class="box" x="24" y="544" width="416" height="100" rx="10"/>
+  <text class="h" x="40" y="571">Jobs</text>
+  <text class="path" x="424" y="571">src/jobs</text>
+  <text class="p" x="40" y="593">One row per picture or clip, moved a step at a time,</text>
+  <text class="p" x="40" y="610">so a crash loses nothing.</text>
+  <text class="m" x="40" y="631">queued → running → succeeded | failed | canceled</text>
+
+  <rect class="box" x="460" y="544" width="316" height="100" rx="10"/>
+  <text class="h" x="476" y="571">Credits</text>
+  <text class="p" x="476" y="593">One credit is one cent, on a ledger:</text>
+  <text class="m" x="476" y="610">reserve → settle | refund</text>
+  <rect class="mark" x="476" y="621" width="11" height="11" rx="3"/>
+  <text class="stop" x="494" y="631">No job can exceed the approved budget.</text>
+
+  <path class="wire" marker-end="url(#a)" d="M232 644V687"/>
+  <text x="241" y="670">submit, then poll</text>
+
+  <!-- Vendors -->
+  <rect class="box" x="24" y="688" width="752" height="102" rx="10"/>
+  <text class="h" x="40" y="714">Vendors</text>
+  <text class="p" x="114" y="714">one interface; the registry maps a model to its vendor</text>
+  <text class="path" x="760" y="714">src/vendors</text>
+
+  <rect class="chip" x="38" y="728" width="234" height="50" rx="8"/>
+  <text class="b" x="49" y="748">Mock</text>
+  <text x="49" y="766">free, offline placeholder media</text>
+
+  <rect class="chip" x="282" y="728" width="234" height="50" rx="8"/>
+  <text class="b" x="293" y="748">OpenRouter</text>
+  <text x="293" y="766">Seedream, Veo, Claude Haiku</text>
+
+  <rect class="chip" x="526" y="728" width="234" height="50" rx="8"/>
+  <text class="b" x="537" y="748">WaveSpeed</text>
+  <text x="537" y="766">Kling 4.0, MAGI-2</text>
+
+  <!-- State -->
+  <rect class="box" x="802" y="144" width="134" height="500" rx="10"/>
+  <text class="h" x="816" y="172">State</text>
+  <text class="m" x="816" y="192" style="fill: var(--muted)">src/domain</text>
+
+  <path class="icon" d="M816 222v20c0 3.300 5.400 6 12 6s12-2.700 12-6v-20M816 222c0 3.300 5.400 6 12 6s12-2.700 12-6-5.400-6-12-6-12 2.700-12 6zM816 232c0 3.300 5.400 6 12 6s12-2.700 12-6"/>
+  <text class="b" x="816" y="274">SQLite</text>
+  <text x="816" y="294">the plan</text>
+  <text x="816" y="312">every job</text>
+  <text x="816" y="330">the credit ledger</text>
+  <text x="816" y="348">chats and traces</text>
+  <text x="816" y="366">memory</text>
+
+  <line class="rule" x1="816" y1="388" x2="920" y2="388"/>
+  <path class="icon" d="M818 410h13l7 7v19h-20zM831 410v7h7"/>
+  <text class="b" x="816" y="462">Media files</text>
+  <text x="816" y="482">named by their</text>
+  <text x="816" y="500">content hash</text>
+
+  <line class="rule" x1="816" y1="522" x2="920" y2="522"/>
+  <text x="816" y="548">Every step is</text>
+  <text x="816" y="566">saved, so another</text>
+  <text x="816" y="584">process can pick</text>
+  <text x="816" y="602">up where one</text>
+  <text x="816" y="620">stopped.</text>
+
+  <path class="wire" marker-start="url(#s)" marker-end="url(#s)" d="M778 244H800"/>
+  <path class="wire" marker-start="url(#s)" marker-end="url(#s)" d="M778 445H800"/>
+  <path class="wire" marker-start="url(#s)" marker-end="url(#s)" d="M778 594H800"/>
+
+  <!-- Around it -->
+  <rect class="aside" x="24" y="814" width="912" height="64" rx="10"/>
+  <text class="b" x="40" y="838">Watched and tested</text>
+  <text x="40" y="860"><tspan class="m">trace</tspan>  every model and tool call, as a tree</text>
+  <text x="340" y="860"><tspan class="m">evals</tspan>  plan, agent and film, cheapest first</text>
+  <text x="640" y="860"><tspan class="m">tests</tspan>  the mock vendor, a scripted model</text>
+</svg>

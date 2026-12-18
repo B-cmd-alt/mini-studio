@@ -4,6 +4,10 @@ A small chat-driven video studio: type an idea, get a script, a cast, a storyboa
 
 Built as a study of how an agent product for creative work fits together: model vendors, async generation jobs, credits, a planning agent, an MCP server, a CLI, skills, evals.
 
+![System diagram. Three ways in: the web app, the command line and Claude Code over MCP. The web app and the chat command talk to the director agent; the other commands and the MCP server call the workflows directly. Workflows turn every picture and clip into a job with a reserved price, and jobs go to a vendor: mock, OpenRouter or WaveSpeed. The plan, the jobs, the credit ledger and the chats are kept in SQLite, media files on disk. Spending waits for the user in three places: the director's approval, the amount passed over MCP, and the budget every job is checked against.](docs/system.svg)
+
+Three ways in, one set of functions underneath. Read it top to bottom: whoever directs (the built-in agent, or your own over MCP) calls the workflows, a workflow turns each picture and clip into a job, and a job goes to a vendor. The orange parts are where spending waits for a person. [How it is put together](#how-it-is-put-together) names the file behind each box.
+
 **Made with it:** *Catch.*, a three and a half minute animated film generated from five photographs, at [bb.style/photography.html](https://bb.style/photography.html). Every shot starts and ends on a picture composed over a real photograph (`picture compose`), each clip is measured against those pictures before it is kept (`clip check`), and the film is joined from clips made on three platforms (`clip join`).
 
 ## Run it
